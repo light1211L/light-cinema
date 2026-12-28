@@ -313,7 +313,41 @@ function displayContent(list) {
         return;
     }
 
+    
+function displayContent(list) {
+    const grid = document.getElementById("movieGrid");
+
+    if (list.length === 0) {
+        grid.innerHTML = '<p class="empty">No content found.</p>';
+        return;
+    }
+
     grid.innerHTML = list.map(item => `
+        <div class="movie">
+            <img src="${item.image}" alt="${item.title}"
+                 onerror="this.style.display='none'">
+
+            <div class="movie-info">
+                <h3>${item.title}</h3>
+                <p>${item.category} • ${item.year}</p>
+
+                <button
+                    onclick="openMovie('${item.title}')"
+                    style="margin-top:12px;background:#914dff;
+                    color:white;border:0;padding:10px 15px;
+                    border-radius:6px;cursor:pointer;width:100%">
+                    ▶ Watch Now
+                </button>
+            </div>
+        </div>
+    `).join("");
+}
+
+function openMovie(title) {
+    window.location.href =
+        "watch.html?title=" + encodeURIComponent(title);
+}
+
         <div class="movie">
             <img src="${item.image}" alt="${item.title}"
                  onerror="this.style.display='none'">
