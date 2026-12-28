@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watch - Light Cinema</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090811;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #100d1c;
+    padding: 22px 7%;
+    border-bottom: 1px solid #302442;
+}
+
+.logo {
+    color: #ad70ff;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+main {
+    padding: 35px 7%;
+}
+
+.back {
+    color: #ad70ff;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.player {
+    width: 100%;
+    background: #171321;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #39294e;
+}
+
+video {
+    width: 100%;
+    display: block;
+    max-height: 600px;
+    background: black;
+}
+
+.info {
+    padding: 20px 0;
+}
+
+.info p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.notice {
+    background: #171321;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 20px;
+    color: #bbb;
+    line-height: 1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LIGHT CINEMA</div>
+</header>
+
+<main>
+
+<a href="index.html" class="back">← Back to Home</a>
+
+<h1 id="title">Watch Now</h1>
+
+<div class="player">
+    <video id="videoPlayer" controls playsinline>
+        Your browser does not support video.
+    </video>
+</div>
+
+<div class="info">
+    <h2 id="movieName">Movie</h2>
+    <p id="description">Enjoy watching on Light Cinema.</p>
+</div>
+
+<div class="notice">
+    This player supports direct video links in MP4 and compatible formats.
+    Only use videos you own or have permission to stream.
+</div>
+
+</main>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const name = params.get("title") || "Light Cinema";
+const video = params.get("video") || "";
+
+document.getElementById("title").textContent = name;
+document.getElementById("movieName").textContent = name;
+
+if (video) {
+    document.getElementById("videoPlayer").src = video;
+} else {
+    document.getElementById("description").textContent =
+        "No video has been added yet.";
+}
+</script>
+
+</body>
+</html>
