@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIGHT CINEMA</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090811;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #100d1c;
+    border-bottom: 1px solid #29213b;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #a970ff;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+nav a:hover {
+    color: #b77aff;
+}
+
+.hero {
+    min-height: 420px;
+    padding: 100px 8%;
+    background: linear-gradient(90deg, #100b20, #17102b, #090811);
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #ad70ff;
+}
+
+.hero p {
+    color: #bbb;
+    margin-bottom: 25px;
+    max-width: 500px;
+    line-height: 1.7;
+}
+
+.hero button {
+    background: #914dff;
+    color: white;
+    border: none;
+    padding: 13px 27px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.container {
+    padding: 35px 7%;
+}
+
+.section-title {
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.section-title span {
+    color: #a970ff;
+}
+
+.categories {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.categories button {
+    background: #1b1728;
+    color: white;
+    border: 1px solid #39304d;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.categories button.active,
+.categories button:hover {
+    background: #914dff;
+}
+
+.search {
+    width: 100%;
+    padding: 14px;
+    background: #171321;
+    border: 1px solid #39304d;
+    border-radius: 8px;
+    color: white;
+    margin-bottom: 30px;
+    outline: none;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 22px;
+}
+
+.movie {
+    background: #171321;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.movie:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 5px 25px #914dff40;
+}
+
+.movie img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: #29213b;
+}
+
+.movie-info {
+    padding: 12px;
+}
+
+.movie-info h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.movie-info p {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.empty {
+    color: #aaa;
+    grid-column: 1/-1;
+    padding: 20px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+    background: #100d1c;
+    color: #888;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 13px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 75px 6%;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .container {
+        padding: 25px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LIGHT CINEMA</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#movies">Movies</a>
+        <a href="#movies">Anime</a>
+        <a href="#movies">Series</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Welcome to <span>Light Cinema</span></h1>
+
+    <p>
+        Discover movies, anime and series.
+        Explore your favorite entertainment
+        in one place.
+    </p>
+
+    <button onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">
+        Explore Now
+    </button>
+</section>
+
+<main class="container" id="movies">
+
+    <h2 class="section-title">Explore <span>Content</span></h2>
+
+    <div class="categories">
+        <button class="active" onclick="filterContent('All',this)">All</button>
+        <button onclick="filterContent('Movie',this)">Movies</button>
+        <button onclick="filterContent('Anime',this)">Anime</button>
+        <button onclick="filterContent('Series',this)">Series</button>
+    </div>
+
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="Search movies, anime and series..."
+        oninput="searchContent()"
+    >
+
+    <div class="movie-grid" id="movieGrid"></div>
+
+</main>
+
+<footer>
+    © 2026 LIGHT CINEMA - All Rights Reserved
+</footer>
+
+<script>
+const contents = [
+    {
+        title: "Inception",
+        category: "Movie",
+        year: "2010",
+        image: "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg"
+    },
+    {
+        title: "Interstellar",
+        category: "Movie",
+        year: "2014",
+        image: "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+    },
+    {
+        title: "Your Name",
+        category: "Anime",
+        year: "2016",
+        image: "https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg"
+    },
+    {
+        title: "Attack on Titan",
+        category: "Anime",
+        year: "2013",
+        image: "https://image.tmdb.org/t/p/w500/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg"
+    },
+    {
+        title: "Breaking Bad",
+        category: "Series",
+        year: "2008",
+        image: "https://image.tmdb.org/t/p/w500/ztkUQFLlC19CCMYHW9o1zWhJRNq.jpg"
+    },
+    {
+        title: "Stranger Things",
+        category: "Series",
+        year: "2016",
+        image: "https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg"
+    }
+];
+
+let currentCategory = "All";
+
+function displayContent(list) {
+    const grid = document.getElementById("movieGrid");
+
+    if (list.length === 0) {
+        grid.innerHTML = '<p class="empty">No content found.</p>';
+        return;
+    }
+
+    grid.innerHTML = list.map(item => `
+        <div class="movie">
+            <img src="${item.image}" alt="${item.title}"
+                 onerror="this.style.display='none'">
+            <div class="movie-info">
+                <h3>${item.title}</h3>
+                <p>${item.category} • ${item.year}</p>
+            </div>
+        </div>
+    `).join("");
+}
+
+function filterContent(category, button) {
+    currentCategory = category;
+
+    document.querySelectorAll(".categories button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    searchContent();
+}
+
+function searchContent() {
+    const query = document.getElementById("search").value.toLowerCase();
+
+    const filtered = contents.filter(item => {
+        const matchesCategory =
+            currentCategory === "All" ||
+            item.category === currentCategory;
+
+        const matchesSearch =
+            item.title.toLowerCase().includes(query);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    displayContent(filtered);
+}
+
+displayContent(contents);
+</script>
+
+</body>
+</html>
